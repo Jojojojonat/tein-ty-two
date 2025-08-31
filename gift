@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tein-ty-two</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to bottom right, #ffd6e8, #ffb6c1);
+      font-family: 'Georgia', serif;
+    }
+
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      max-width: 700px;
+      text-align: center;
+      z-index: 1;
+      position: relative;
+    }
+
+    .card h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #d63384;
+    }
+
+    .card p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin: 0.5rem 0;
+    }
+
+    .signature {
+      text-align: right;
+      margin-top: 1.5rem;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -2rem;
+      font-weight: bold;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0.8;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Tein-ty-two</h1>
+    <p>A blossom crowned in this triumphant hour,<br>
+    This is your day — the muse I do the Clare,<br>
+    Happy birthday, my sun and sunflower,<br>
+    Let this sonnet be a gift, my heart laid bare.</p>
+
+    <p>All i could wish is everything for you,<br>
+    Good health, tranquility, and boundless joy,<br>
+    A future painted bold in every hue,<br>
+    And a life enriched, no sorrow can destroy.</p>
+
+    <p>Let music blast and make the whole room shake,<br>
+    let confetti fly as candles softly glow,<br>
+    Unwrap the gifts and slice the birthday cake,<br>
+    May this, your day, bring joy the world should know,</p>
+
+    <p>Here's to you, officially Tein-ty-two,<br>
+    You glow, you grow, and still you're breaking through—</p>
+
+    <div class="signature">— Jojojojonat</div>
+  </div>
+
+  <script>
+    const greetings = [
+      "🎉", "💖", "🌸", "✨", "🎂", "🎁", "🥳", "💌", "💟", "🤍", "🌻", "⭐", "🎊", "🎀",
+      "🌷", "🌼", "🍾", "🏆", "🏅", "🧸", "💝", "♍", "2️⃣2️⃣"
+    ];
+    const colors = ["#ffffff", "#ffd700", "#d8b4fe", "#a5f3fc", "#fff9c4", "#ff69b4", "#ffc0cb"];
+
+    function createConfetti() {
+      const confetti = document.createElement("div");
+      confetti.classList.add("confetti");
+      confetti.innerText = greetings[Math.floor(Math.random() * greetings.length)];
+      confetti.style.left = Math.random() * 100 + "vw";
+      confetti.style.fontSize = Math.random() * 20 + 16 + "px";
+      confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+      // Random falling speed variation
+      const duration = Math.random() * 4 + 3; // between 3s (fast) and 7s (slow)
+      confetti.style.animationDuration = duration + "s";
+
+      document.body.appendChild(confetti);
+
+      setTimeout(() => {
+        confetti.remove();
+      }, duration * 1000 + 500);
+    }
+
+    setInterval(createConfetti, 200);
+  </script>
+</body>
+</html>
